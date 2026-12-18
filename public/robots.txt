@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ricardo-ob.github.io/tools4responsibleai/sitemap.xml

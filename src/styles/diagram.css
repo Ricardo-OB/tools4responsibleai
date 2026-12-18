@@ -1,0 +1,180 @@
+.diagram {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.diagram__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  /* Vertical swipes scroll the page; a pinch zooms the diagram. */
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Zoomed in: the diagram is seen through a framed window that can be dragged. */
+.diagram.is-zoomed .diagram__svg {
+  overflow: hidden;
+  clip-path: inset(0 round 18px);
+  touch-action: none;
+  cursor: grab;
+}
+
+.diagram.is-zoomed::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  pointer-events: none;
+}
+
+.diagram__svg.is-dragging {
+  cursor: grabbing;
+}
+
+/* Rings: original colours with white borders; they grow a little on hover */
+.ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.5s var(--ease);
+}
+
+.ring.is-hover {
+  transform: scale(var(--grow));
+}
+
+.ring--border {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  pointer-events: none;
+}
+
+.divider {
+  stroke: #fff;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.cell {
+  fill: transparent;
+  cursor: pointer;
+  outline: none;
+  transition: fill 0.2s var(--ease);
+}
+
+.cell:hover {
+  fill: rgb(255 255 255 / 0.1);
+}
+
+.cell:focus-visible {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+/* Dots */
+.dot {
+  fill: var(--dot);
+  cursor: pointer;
+  transition: opacity 0.25s var(--ease);
+}
+
+.dot.is-out {
+  display: none;
+}
+
+.is-filtering .dot:not(.is-match) {
+  opacity: 0.16;
+}
+
+/* Badges naming the rings, as on the original diagram, in a lighter tone */
+.badge {
+  cursor: pointer;
+}
+
+.badge rect {
+  fill: rgb(12 32 50 / 0.62);
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-width: 1;
+  transition: fill 0.2s var(--ease);
+}
+
+.badge text {
+  fill: #fff;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.badge:hover rect {
+  fill: rgb(12 32 50 / 0.8);
+}
+
+.badge.is-active rect {
+  fill: #fff;
+  stroke: #fff;
+}
+
+.badge.is-active text {
+  fill: var(--on-light);
+}
+
+.selection-veil {
+  fill: rgb(9 26 44 / 0.3);
+  pointer-events: none;
+}
+
+/* Enlarged dots: the hovered dot ("×3" of the original site), the tools in
+   the comparison and the tool whose card is open. They never take the
+   pointer: the dot or area underneath does. */
+.marker {
+  pointer-events: none;
+}
+
+.marker circle {
+  fill: var(--dot);
+}
+
+.marker text {
+  fill: #fff;
+  font-family: var(--font);
+  font-size: 12.5px;
+  font-weight: 400;
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: rgb(0 0 0 / 0.35);
+  stroke-width: 2px;
+  pointer-events: none;
+}
+
+.markers--open .marker circle {
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.markers--open .marker text {
+  font-size: 10px;
+}
+
+.markers--current .marker circle {
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+
+.markers--current .halo {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-opacity: 0.85;
+  stroke-dasharray: 3 3;
+}
+
+.diagram .tooltip {
+  white-space: normal;
+}

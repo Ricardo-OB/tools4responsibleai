@@ -1,0 +1,488 @@
+/*
+ * Tool card: the light card of the original site, reorganised so the facts
+ * read at a glance (task, level, year), then the place of the tool in the
+ * typology, its type, language and sector, links and authors.
+ */
+.tool-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--paper-line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: left;
+  box-shadow: 0 22px 44px -26px rgb(5 18 32 / 0.6);
+  animation: card-in 0.3s var(--ease);
+}
+
+.tool-card.is-flash {
+  animation: card-flash 0.9s var(--ease);
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes card-flash {
+  30% {
+    box-shadow:
+      0 0 0 3px var(--accent),
+      0 22px 44px -26px rgb(5 18 32 / 0.6);
+  }
+}
+
+.tool-card a {
+  color: var(--paper-link);
+}
+
+.tool-card mark {
+  border-radius: 3px;
+  background: #fde9b0;
+  color: inherit;
+}
+
+.tool-card a:hover {
+  color: var(--paper-ink);
+}
+
+.tool-card :focus-visible {
+  outline-color: var(--paper-link);
+}
+
+.tool-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 2.6rem;
+  padding: 0.6rem 0.75rem 0 1.15rem;
+}
+
+.tool-card__id {
+  margin: 0;
+  color: var(--paper-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tool-card__tools {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Pin toggle: keeps the card under the diagram */
+.card-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  padding: 0.25rem 0.7rem 0.25rem 0.55rem;
+  border: 1px solid #cddbe7;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--paper-ink);
+  font-family: var(--font);
+  font-size: 0.8rem;
+  line-height: 1;
+  transition:
+    background-color 0.15s var(--ease),
+    border-color 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+
+.card-pin svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.card-pin:hover {
+  border-color: #a8c0d5;
+  background: var(--paper-2);
+}
+
+.card-pin[aria-pressed='true'] {
+  border-color: transparent;
+  background: #dcebf7;
+  color: #154a77;
+}
+
+.tool-card__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--paper-muted);
+  transition:
+    background-color 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+
+.tool-card__close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tool-card__close:hover {
+  background: var(--paper-2);
+  color: var(--paper-ink);
+}
+
+.tool-card__heading {
+  padding: 0.2rem 1.15rem 1rem;
+}
+
+.tool-card__title {
+  margin: 0;
+  color: var(--paper-ink);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.tool-card__title:focus {
+  outline: none;
+}
+
+.tool-card__subtitle {
+  margin: 0.45rem 0 0;
+  color: var(--paper-muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* Key facts: the tasks on the first row, then level and year */
+.tool-card__facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.85rem 1.5rem;
+  margin: 0;
+  padding: 0.9rem 1.15rem 1rem;
+  border-top: 1px solid var(--paper-line);
+  background: var(--paper-2);
+}
+
+.tool-card__fact {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.tool-card__fact:first-child {
+  grid-column: 1 / -1;
+}
+
+.tool-card__fact dt,
+.tool-card__label {
+  color: var(--paper-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.tool-card__fact dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.55rem;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.tool-card__none,
+.tool-card__level-label {
+  color: var(--paper-muted);
+}
+
+.tool-card .task-pill {
+  min-width: 2.4rem;
+}
+
+.level-meter {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.level-meter span {
+  width: 11px;
+  height: 6px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #4d8dc4 calc(var(--fill) * 100%), #d6e1ea 0);
+}
+
+.tool-card__section {
+  padding: 0.9rem 1.15rem 1rem;
+  border-top: 1px solid var(--paper-line);
+}
+
+.tool-card__label {
+  display: block;
+  margin: 0 0 0.55rem;
+  line-height: 1.4;
+}
+
+/* Place of the tool in the typology */
+.placements {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.placements li {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.placement__stage {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  line-height: 1.35;
+}
+
+.placement__stage .swatch {
+  transform: translateY(0.05em);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+.placement__stage--all {
+  color: var(--paper-muted);
+}
+
+.placement__principles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding-left: 1.2rem;
+}
+
+.placement__stage--all + .placement__principles {
+  padding-left: 0;
+}
+
+.principle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.08rem 0.55rem 0.08rem 0.35rem;
+  border: 1px solid var(--paper-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--paper-ink);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.principle-pill::before {
+  content: '';
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14);
+}
+
+.tool-card__associated {
+  margin: 0.95rem 0 0;
+  font-size: 0.85rem;
+}
+
+.tool-card__associated .tool-card__label {
+  margin-bottom: 0.3rem;
+}
+
+.tool-card__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+.icon-list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icon-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  line-height: 1.3;
+}
+
+.icon-list svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  color: var(--paper-muted);
+  fill: currentColor;
+}
+
+.tool-card__links {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.825rem;
+  line-height: 1.4;
+}
+
+.tool-card__links a {
+  overflow-wrap: anywhere;
+}
+
+.tool-card__authors summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: -0.35rem -0.4rem;
+  padding: 0.35rem 0.4rem;
+  border-radius: 6px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.tool-card__authors summary::-webkit-details-marker {
+  display: none;
+}
+
+.tool-card__authors summary:hover {
+  background: var(--paper-2);
+}
+
+.tool-card__authors summary .tool-card__label {
+  margin: 0;
+}
+
+.tool-card__authors .chevron {
+  width: 0.8rem;
+  height: 0.8rem;
+  flex: none;
+  color: var(--paper-muted);
+  transition: transform 0.2s var(--ease);
+}
+
+.tool-card__authors[open] .chevron {
+  transform: rotate(180deg);
+}
+
+.tool-card__authors p {
+  margin: 0.7rem 0 0;
+  font-size: 0.85rem;
+}
+
+/* Actions */
+.tool-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding: 0.9rem 1.15rem 1.1rem;
+  border-top: 1px solid var(--paper-line);
+}
+
+.card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #cddbe7;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--paper-ink);
+  font-family: var(--font);
+  font-size: 0.825rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 0.15s var(--ease),
+    border-color 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+
+.tool-card .card-btn {
+  color: var(--paper-ink);
+}
+
+.card-btn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.card-btn:hover {
+  border-color: #a8c0d5;
+  background: var(--paper-2);
+}
+
+.tool-card .card-btn--primary {
+  border-color: transparent;
+  background: #dcebf7;
+  color: #154a77;
+}
+
+.tool-card .card-btn--primary:hover {
+  background: #cde2f3;
+  color: #113e64;
+}
+
+.tool-card .card-btn[aria-pressed='true'] {
+  border-color: #9fc4e2;
+  background: #ebf4fb;
+  color: #154a77;
+}
+
+.tool-card .card-btn--quiet {
+  border-color: transparent;
+  background: none;
+  color: var(--paper-muted);
+}
+
+.tool-card .card-btn--quiet:hover {
+  background: var(--paper-2);
+  color: var(--paper-ink);
+}
+
+/* Inside the panel and the dialog */
+.panel .tool-card {
+  box-shadow: none;
+}
+
+.dialog .tool-card {
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
+}
+
+@media (max-width: 600px) {
+  .dialog .tool-card {
+    border-radius: 16px 16px 0 0;
+  }
+}
