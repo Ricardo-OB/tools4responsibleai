@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: If you use this website or its data, please cite the article below.
+title: 'Ethical Tools 4 AI: interactive typology of tools for responsible AI'
+type: software
+url: https://ricardo-ob.github.io/tools4responsibleai/
+repository-code: https://github.com/Ricardo-OB/tools4responsibleai
+authors:
+  - given-names: Carlos
+    family-names: Bolaños
+  - given-names: Ricardo
+    family-names: Ortega-Bolaños
+preferred-citation:
+  type: article
+  title: 'Applying the ethics of AI: a systematic review of tools for developing and assessing AI-based systems'
+  authors:
+    - given-names: Ricardo
+      family-names: Ortega-Bolaños
+    - given-names: Joshua
+      family-names: Bernal-Salcedo
+    - given-names: Mariana
+      family-names: Germán Ortiz
+    - given-names: Julian
+      family-names: Galeano Sarmiento
+    - given-names: Gonzalo A.
+      family-names: Ruz
+    - given-names: Reinel
+      family-names: Tabares-Soto
+  journal: Artificial Intelligence Review
+  volume: 57
+  issue: 5
+  start: 110
+  year: 2024
+  month: 4
+  doi: 10.1007/s10462-024-10740-3
+  url: https://doi.org/10.1007/s10462-024-10740-3
+  license: CC-BY-4.0
