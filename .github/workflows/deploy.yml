@@ -33,8 +33,11 @@ jobs:
       - name: Publish dist/ to gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # The author is set with git config: the --user option of gh-pages cannot
+        # parse the brackets of "github-actions[bot]". gh-pages reads it from here.
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           npx gh-pages --dist dist --dotfiles \
             --message "Deploy $(git rev-parse --short HEAD)" \
-            --user "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>" \
             --repo "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
