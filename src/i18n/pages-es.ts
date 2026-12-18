@@ -178,10 +178,11 @@ const es: Readonly<Record<string, string>> = {
   'about.members': 'Integrantes',
   'about.role.biomedical': 'Ingeniero biomédico',
   'about.role.csStudent': 'Estudiante de Ciencias de la Computación',
-  'about.role.mariana': 'Ingeniera civil en computación · M.Sc. en Ciencia de Datos',
+  'about.role.mariana': 'Ingeniera civil en computación&nbsp;· M.Sc. en Ciencia de Datos',
   'about.role.reinel':
-    'Ph.D. en Ciencias de la Computación · M.Sc. en Ingeniería · Ingeniero de Sistemas y Computación · Ingeniero Electrónico',
-  'about.role.gonzalo': 'Ph.D. en Aprendizaje Automático · M.Sc. en Ingeniería Eléctrica · Ingeniero Eléctrico',
+    'Ph.D. en Ciencias de la Computación&nbsp;· M.Sc. en Ingeniería&nbsp;· Ingeniero de Sistemas y Computación&nbsp;· Ingeniero Electrónico',
+  'about.role.gonzalo':
+    'Ph.D. en Aprendizaje Automático&nbsp;· M.Sc. en Ingeniería Eléctrica&nbsp;· Ingeniero Eléctrico',
   'about.linkedinOf': 'LinkedIn de',
   'about.githubOf': 'GitHub de',
   'about.projectTitle': 'El proyecto',
