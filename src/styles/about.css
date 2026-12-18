@@ -67,20 +67,19 @@
   text-transform: uppercase;
 }
 
+/* E-mail and profiles always on their own lines, so the cards of a row keep
+   the separator and the icons at the same height. */
 .member__contact {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  display: grid;
+  justify-items: start;
+  gap: 0.65rem;
   margin-top: auto;
   padding-top: 1rem;
   border-top: 1px solid var(--line);
 }
 
 .member__email {
-  min-width: 0;
-  overflow-wrap: break-word;
+  max-width: 100%;
   color: var(--ink);
   font-size: 0.85rem;
   text-decoration: none;
@@ -130,24 +129,64 @@
   }
 }
 
-@media (max-width: 559px) {
+/* One member per row: a profile with a square photo next to the name, and
+   the contact underneath. The photo keeps its proportions at any height. */
+@media (max-width: 679px) {
   .team {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
   }
 
   .member {
     display: grid;
-    grid-template-columns: 5.75rem minmax(0, 1fr);
-  }
-
-  .member__photo {
-    height: 100%;
-    aspect-ratio: auto;
-    min-height: 100%;
+    grid-template:
+      'photo name' auto
+      'photo role' auto
+      'photo org' 1fr
+      'contact contact' auto
+      / auto minmax(0, 1fr);
+    column-gap: 1.1rem;
+    padding: 1.1rem 1.15rem 1.15rem;
   }
 
   .member__body {
-    padding: 1rem 1.1rem 1.1rem;
+    display: contents;
+  }
+
+  .member__photo {
+    grid-area: photo;
+    width: clamp(4.75rem, 2.75rem + 8vw, 6.5rem);
+    height: auto;
+    aspect-ratio: 1;
+    align-self: start;
+    border-radius: 12px;
+  }
+
+  .member__name {
+    grid-area: name;
+    margin-bottom: 0.3rem;
+    font-size: 1.05rem;
+  }
+
+  .member__role {
+    grid-area: role;
+    margin-bottom: 0.55rem;
+    font-size: 0.875rem;
+  }
+
+  .member__org {
+    grid-area: org;
+    margin-bottom: 0;
+  }
+
+  .member__contact {
+    display: flex;
+    grid-area: contact;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-top: 0.85rem;
   }
 
   .member__email {

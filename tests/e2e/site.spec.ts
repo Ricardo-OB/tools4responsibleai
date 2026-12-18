@@ -78,6 +78,28 @@ test.describe('about page', () => {
   });
 });
 
+test.describe('about page layout', () => {
+  test('keeps the contact of the members aligned and the photos undistorted', async ({ page }) => {
+    await page.goto('./about.html');
+    const tops = await page
+      .locator('.member__contact')
+      .evaluateAll((items) => items.map((item) => Math.round(item.getBoundingClientRect().top + window.scrollY)));
+    const perRow = isWide(page, 960) ? 3 : isWide(page, 680) ? 2 : 1;
+    // The separators and icons of the cards of a row are at the same height.
+    for (let start = 0; start < tops.length; start += perRow) {
+      expect(new Set(tops.slice(start, start + perRow)).size, `row starting at member ${start + 1}`).toBe(1);
+    }
+    // One member per row: square photos, never stretched to the height of the card.
+    if (perRow === 1) {
+      const sizes = await page
+        .locator('img.member__photo')
+        .evaluateAll((items) => items.map((item) => [item.clientWidth, item.clientHeight]));
+      for (const [width, height] of sizes) expect(Math.abs(width! - height!)).toBeLessThanOrEqual(1);
+    }
+    await expectNoHorizontalOverflow(page);
+  });
+});
+
 test.describe('assets', () => {
   test('the original CSV can be downloaded from the site', async ({ request }) => {
     const response = await request.get('./csv/final_resources_v2.csv');
