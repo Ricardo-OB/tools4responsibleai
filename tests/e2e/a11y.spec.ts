@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
-import { expect, test } from './fixtures.ts';
+import { expect, isWide, test } from './fixtures.ts';
 
 /** WCAG 2.2 A/AA audit with axe-core; reports every violation with its targets. */
 async function audit(page: Page) {
@@ -44,5 +44,36 @@ test.describe('accessibility (axe, WCAG 2.2 AA)', () => {
     await page.goto('./all-tools.html?tool=1');
     await page.getByRole('dialog').waitFor();
     expect(await audit(page)).toEqual([]);
+  });
+
+  /** Contrast of one control with the cursor on it: the audits above only see the resting colours. */
+  async function expectLegibleOnHover(page: Page, selector: string) {
+    await page.locator(selector).hover();
+    await page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== 'running'));
+    const { violations, passes } = await new AxeBuilder({ page })
+      .include(selector)
+      .withRules(['color-contrast'])
+      .analyze();
+    expect.soft(violations, `${selector} under the cursor`).toEqual([]);
+    expect.soft(passes, `${selector} was measured`).toHaveLength(1);
+  }
+
+  test('the selected tab and the skip link stay legible under the cursor', async ({ page }) => {
+    await page.goto('./');
+    for (const tab of ['#tab-bibtex', '#tab-apa']) {
+      await page.locator(tab).click();
+      await expectLegibleOnHover(page, tab);
+    }
+    await page.locator('.skip-link').focus();
+    await expectLegibleOnHover(page, '.skip-link');
+  });
+
+  test('the selected columns button stays legible under the cursor', async ({ page }) => {
+    test.skip(!isWide(page, 1100), 'the columns switch is only for wide screens');
+    await page.goto('./all-tools.html');
+    for (const button of ['[data-columns="all"]', '[data-columns="essential"]']) {
+      await page.locator(button).click();
+      await expectLegibleOnHover(page, button);
+    }
   });
 });

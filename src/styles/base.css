@@ -186,6 +186,10 @@ button {
   transform: none;
 }
 
+.skip-link:hover {
+  color: var(--on-light);
+}
+
 /* Sections */
 .section {
   padding-top: var(--section);
@@ -398,8 +402,9 @@ input.field__control::placeholder {
   color: #fff;
 }
 
-.tabs > [aria-selected='true'],
-.tabs > [aria-pressed='true'] {
+/* As specific as the hover above: the selected tab keeps its dark text. */
+.tabs > button[aria-selected='true'],
+.tabs > button[aria-pressed='true'] {
   background: #e8f4fc;
   color: var(--on-light);
 }
