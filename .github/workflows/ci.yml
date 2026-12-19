@@ -2,8 +2,10 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
+  # Also run by deploy.yml before publishing.
+  workflow_call:
   workflow_dispatch:
 
 permissions:

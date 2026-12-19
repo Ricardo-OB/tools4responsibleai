@@ -24,7 +24,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build",
-    "deploy": "npm run build && gh-pages --dist dist --dotfiles --message \"Deploy $(git rev-parse --short HEAD)\""
+    "deploy": "git switch gh-pages && git pull --ff-only && git merge --no-edit main && git push origin gh-pages && git switch main"
   },
   "dependencies": {
     "@fontsource/chakra-petch": "^5.3.1"
@@ -35,7 +35,6 @@
     "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.5",
     "eslint": "^10.17.0",
-    "gh-pages": "^6.3.0",
     "globals": "^17.15.0",
     "parse5": "^8.1.1",
     "prettier": "^3.10.3",

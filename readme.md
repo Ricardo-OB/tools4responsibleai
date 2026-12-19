@@ -119,11 +119,14 @@ The site is static and has no runtime dependencies; it is built with [Vite](http
 
 ## Deployment
 
-The site is served by GitHub Pages from the `gh-pages` branch:
+The repository has two branches:
 
-- **Automatic:** every push to `master` runs the CI workflow; when it passes, `.github/workflows/deploy.yml` builds
-  the site and publishes `dist/` to `gh-pages`.
-- **Manual:** `npm run deploy` builds and publishes from your machine.
+- **`main`:** the development branch. A push runs the CI workflow and publishes nothing.
+- **`gh-pages`:** the release branch, with the same source code. A push runs `.github/workflows/deploy.yml`: the CI
+  checks and, when they pass, the build and its publication to GitHub Pages.
+
+To publish what is in `main`, run `npm run deploy` with no uncommitted changes: it merges `main` into `gh-pages` and
+pushes it. Merging a pull request from `main` into `gh-pages` does the same.
 
 ## Contributing
 

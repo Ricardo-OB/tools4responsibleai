@@ -1,43 +1,47 @@
 name: Deploy to GitHub Pages
 
-# Publishes the production build to the gh-pages branch (the branch GitHub
-# Pages already serves) once the CI checks have passed on master.
+# gh-pages is the release branch: pushing (or merging main) to it runs the CI
+# checks and, when they pass, builds the site and publishes it.
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
-    branches: [master]
+  push:
+    branches: [gh-pages]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: deploy
   cancel-in-progress: false
 
 jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+
   deploy:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push') }}
+    name: Build and publish
+    needs: ci
+    # The github-pages environment only accepts this branch.
+    if: ${{ github.ref == 'refs/heads/gh-pages' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Publish dist/ to gh-pages
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        # The author is set with git config: the --user option of gh-pages cannot
-        # parse the brackets of "github-actions[bot]". gh-pages reads it from here.
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          npx gh-pages --dist dist --dotfiles \
-            --message "Deploy $(git rev-parse --short HEAD)" \
-            --repo "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v5
+        id: deployment
