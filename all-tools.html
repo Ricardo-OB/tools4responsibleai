@@ -3,121 +3,64 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>All Tools · Ethical Tools 4 AI</title>
+    <title data-i18n="table.pageTitle">All Tools · Ethical Tools 4 AI</title>
     <meta
       name="description"
       content="Table of the 352 tools and resources for a responsible AI identified in the systematic review: life cycle stage, ethical principle, task, level of development, sector, type, language, year, authors and links."
+      data-i18n-attr="content:table.description"
     />
     <meta name="theme-color" content="#2b5070" />
     <link
       rel="preload"
-      href="./assets/chakra-petch-latin-300-normal-GlM59gnw.woff2"
+      href="/node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-300-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="./assets/chakra-petch-latin-400-normal-SafcrIr2.woff2"
+      href="/node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-400-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="./assets/chakra-petch-latin-600-normal-DVQm9bgb.woff2"
+      href="/node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-600-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="canonical" href="https://ricardo-ob.github.io/tools4responsibleai/all-tools.html" />
-    <link rel="alternate" hreflang="en" href="https://ricardo-ob.github.io/tools4responsibleai/all-tools.html" />
-    <link rel="alternate" hreflang="es" href="https://ricardo-ob.github.io/tools4responsibleai/es/all-tools.html" />
-    <link rel="alternate" hreflang="x-default" href="https://ricardo-ob.github.io/tools4responsibleai/all-tools.html" />
+    <link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="{{root}}apple-touch-icon.png" />
+    <link rel="canonical" href="{{url}}" />
+    <link rel="alternate" hreflang="en" href="{{url.en}}" />
+    <link rel="alternate" hreflang="es" href="{{url.es}}" />
+    <link rel="alternate" hreflang="x-default" href="{{url.en}}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ethical Tools 4 AI" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="es_LA" />
-    <meta property="og:title" content="All Tools · Ethical Tools 4 AI" />
+    <meta property="og:locale" content="{{ogLocale}}" />
+    <meta property="og:locale:alternate" content="{{ogLocaleAlternate}}" />
+    <meta property="og:title" content="All Tools · Ethical Tools 4 AI" data-i18n-attr="content:table.pageTitle" />
     <meta
       property="og:description"
       content="Table of 352 tools for a responsible AI (Artificial Intelligence Review, 2024)."
+      data-i18n-attr="content:table.ogDescription"
     />
-    <meta property="og:url" content="https://ricardo-ob.github.io/tools4responsibleai/all-tools.html" />
+    <meta property="og:url" content="{{url}}" />
     <meta property="og:image" content="https://ricardo-ob.github.io/tools4responsibleai/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="./assets/site-CJbIlNZA.js"></script>
-    <script type="module" crossorigin src="./assets/tools-data-DCbOKjXV.js"></script>
-    <script type="module" crossorigin src="./assets/card-DxCAGpLz.js"></script>
-    <script type="module" crossorigin src="./assets/tools-gdYRT4mu.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/site-DmCD6U2H.css">
-    <link rel="stylesheet" crossorigin href="./assets/card-E4_3gmDg.css">
-    <link rel="stylesheet" crossorigin href="./assets/tools-SL41IaZu.css">
+    <script type="module" src="/src/pages/tools.ts"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-<header class="navbar">
-  <div class="container navbar__inner">
-    <a class="navbar__brand" href="./">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <circle cx="16" cy="16" r="15" fill="#0D4A64" stroke="#fff" stroke-opacity=".85" stroke-width="1.4" />
-        <circle cx="16" cy="16" r="10.2" fill="#134C7E" />
-        <path
-          d="M1.8 16h28.4M24.15 4.37 7.85 27.63M24.15 27.63 7.85 4.37"
-          stroke="#fff"
-          stroke-opacity=".4"
-          stroke-width="1"
-        />
-        <circle cx="16" cy="16" r="4.6" fill="#EAF6FC" />
-        <circle cx="16" cy="7.7" r="2" fill="#FCBF49" />
-        <circle cx="23.36" cy="12.17" r="2" fill="#E29578" />
-        <circle cx="23.36" cy="19.83" r="2" fill="#53B93F" />
-        <circle cx="16" cy="24.3" r="2" fill="#DB7807" />
-        <circle cx="8.64" cy="19.83" r="2" fill="#83C5BE" />
-        <circle cx="8.64" cy="12.17" r="2" fill="#B4505C" />
-      </svg>
-      <span>Ethical Tools 4 AI</span>
-    </a>
-    <nav id="site-nav" class="navbar__nav" aria-label="Main">
-      <ul>
-        <li><a href="./" data-nav="index">Home</a></li>
-        <li><a href="all-tools.html" data-nav="all-tools" aria-current="page">Table</a></li>
-        <li><a href="about.html" data-nav="about">About</a></li>
-      </ul>
-    </nav>
-    <div class="navbar__end">
-      <div class="lang-switch" role="group" aria-label="Language">
-        <a href="all-tools.html" hreflang="en" lang="en" title="English" data-lang-link="en" aria-current="true"
-          >EN<span class="sr-only"> English</span></a
-        >
-        <a href="es/all-tools.html" hreflang="es" lang="es" title="Español" data-lang-link="es"
-          >ES<span class="sr-only"> Español</span></a
-        >
-      </div>
-      <button
-        class="navbar__toggler"
-        type="button"
-        aria-expanded="false"
-        aria-controls="site-nav"
-        aria-label="Open menu"
-      >
-        <svg viewBox="0 0 30 30" aria-hidden="true" focusable="false">
-          <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4 7h22M4 15h22M4 23h22" />
-        </svg>
-      </button>
-    </div>
-  </div>
-</header>
-
+    <!-- @include header -->
 
     <main id="main">
       <header class="page-head">
         <div class="container">
-          <p class="page-head__kicker label">Appendix A of the article</p>
-          <h1>All Tools</h1>
-          <p class="page-head__lead">
+          <p class="page-head__kicker label" data-i18n="table.kicker">Appendix A of the article</p>
+          <h1 data-i18n="table.title">All Tools</h1>
+          <p class="page-head__lead" data-i18n="table.lead">
             The <span data-stat="tools">352</span> tools and resources found in the systematic review. Search, filter
             and sort them, then open a tool to read its card.
           </p>
@@ -130,6 +73,7 @@
           data-table-filters
           role="search"
           aria-label="Filter the tools"
+          data-i18n-attr="aria-label:table.filters"
         >
           <div class="toolbar__main" data-filters-main>
             <div class="field toolbar__search">
@@ -140,8 +84,9 @@
                 name="query"
                 placeholder="Name, author, type or ID"
                 autocomplete="off"
+                data-i18n-attr="placeholder:table.searchPlaceholder"
               />
-              <label class="field__label" for="table-search">Search</label>
+              <label class="field__label" for="table-search" data-i18n="table.search">Search</label>
             </div>
           </div>
           <div class="toolbar__extra" id="more-filters" data-filters-extra hidden></div>
@@ -152,7 +97,7 @@
           <div class="table-status__actions">
             <div class="field field--compact sort-field">
               <select class="field__control" id="table-sort" data-sort-select></select>
-              <label class="field__label" for="table-sort">Sort by</label>
+              <label class="field__label" for="table-sort" data-i18n="table.sortBy">Sort by</label>
             </div>
             <button
               class="btn btn--ghost btn--sm"
@@ -160,6 +105,7 @@
               aria-expanded="false"
               aria-controls="more-filters"
               data-more-filters
+              data-i18n="table.more"
             >
               More filters
             </button>
@@ -167,15 +113,16 @@
               class="tabs columns-switch"
               role="group"
               aria-label="Columns"
+              data-i18n-attr="aria-label:table.columns"
             >
-              <button type="button" aria-pressed="true" data-columns="essential">
+              <button type="button" aria-pressed="true" data-columns="essential" data-i18n="table.essential">
                 Essential columns
               </button>
-              <button type="button" aria-pressed="false" data-columns="all">
+              <button type="button" aria-pressed="false" data-columns="all" data-i18n="table.allColumns">
                 All columns
               </button>
             </div>
-            <a class="btn btn--ghost btn--sm" href="csv/final_resources_v2.csv" download
+            <a class="btn btn--ghost btn--sm" href="{{root}}csv/final_resources_v2.csv" download data-i18n="table.csv"
               >Download CSV</a
             >
           </div>
@@ -187,36 +134,36 @@
 
         <div class="table-scroll" data-table-scroll>
           <table class="tools-table is-compact" data-table role="table">
-            <caption id="table-caption" class="sr-only">
+            <caption id="table-caption" class="sr-only" data-i18n="table.caption">
               Tools and resources for a responsible AI. Sortable columns have buttons in their headers.
             </caption>
             <thead role="rowgroup">
               <tr role="row">
                 <th scope="col" role="columnheader" class="col-id" data-sort="id">
-                  <button type="button">ID</button>
+                  <button type="button" data-i18n="table.colId">ID</button>
                 </th>
                 <th scope="col" role="columnheader" class="col-name" data-sort="name">
-                  <button type="button">Name</button>
+                  <button type="button" data-i18n="table.colName">Name</button>
                 </th>
-                <th scope="col" role="columnheader" class="col-pairs">Stage · principle</th>
-                <th scope="col" role="columnheader" class="col-extra col-mid">
+                <th scope="col" role="columnheader" class="col-pairs" data-i18n="table.colPairs">Stage · principle</th>
+                <th scope="col" role="columnheader" class="col-extra col-mid" data-i18n="table.colAssociated">
                   Associated principles
                 </th>
-                <th scope="col" role="columnheader" class="col-task">Task</th>
+                <th scope="col" role="columnheader" class="col-task" data-i18n="table.colTask">Task</th>
                 <th scope="col" role="columnheader" class="col-level" data-sort="level">
-                  <button type="button">Level</button>
+                  <button type="button" data-i18n="table.colLevel">Level</button>
                 </th>
-                <th scope="col" role="columnheader" class="col-extra">Sector</th>
-                <th scope="col" role="columnheader" class="col-type">Type</th>
-                <th scope="col" role="columnheader" class="col-language">Language</th>
+                <th scope="col" role="columnheader" class="col-extra" data-i18n="table.colSector">Sector</th>
+                <th scope="col" role="columnheader" class="col-type" data-i18n="table.colType">Type</th>
+                <th scope="col" role="columnheader" class="col-language" data-i18n="table.colLanguage">Language</th>
                 <th scope="col" role="columnheader" class="col-year" data-sort="year">
-                  <button type="button">Year</button>
+                  <button type="button" data-i18n="table.colYear">Year</button>
                 </th>
-                <th scope="col" role="columnheader" class="col-extra col-url">DOI / URL</th>
-                <th scope="col" role="columnheader" class="col-extra col-wide">
+                <th scope="col" role="columnheader" class="col-extra col-url" data-i18n="table.colUrl">DOI / URL</th>
+                <th scope="col" role="columnheader" class="col-extra col-wide" data-i18n="table.colAuthors">
                   Authors / owners
                 </th>
-                <th scope="col" role="columnheader" class="col-extra col-url">
+                <th scope="col" role="columnheader" class="col-extra col-url" data-i18n="table.colLinks">
                   Other links
                 </th>
               </tr>
@@ -226,65 +173,21 @@
         </div>
 
         <div class="table-empty" data-table-empty hidden>
-          <p>No tools match these filters.</p>
-          <button class="btn btn--ghost btn--sm" type="button" data-clear-empty>
+          <p data-i18n="table.emptyText">No tools match these filters.</p>
+          <button class="btn btn--ghost btn--sm" type="button" data-clear-empty data-i18n="table.clearAll">
             Clear filters
           </button>
         </div>
 
         <noscript>
-          <p class="noscript-note">
+          <p class="noscript-note" data-i18n="table.noscript">
             This table needs JavaScript. You can still
-            <a href="csv/final_resources_v2.csv">download the data (CSV)</a>.
+            <a href="{{root}}csv/final_resources_v2.csv">download the data (CSV)</a>.
           </p>
         </noscript>
       </div>
     </main>
 
-    <footer class="footer">
-  <div class="container footer__inner">
-    <div class="footer__about">
-      <p class="footer__brand">Ethical Tools 4 AI</p>
-      <p>
-        Companion website of the systematic review “Applying the ethics of AI: a systematic review of tools for
-        developing and assessing AI-based systems”, <i>Artificial Intelligence Review</i> 57, 110 (2024).
-      </p>
-    </div>
-    <nav aria-label="Footer">
-      <h2>Explore</h2>
-      <ul>
-        <li><a href="./#typology">Typology</a></li>
-        <li><a href="./#how-to-use">How to use it</a></li>
-        <li><a href="all-tools.html">Table of tools</a></li>
-        <li><a href="about.html">About the team</a></li>
-      </ul>
-    </nav>
-    <div>
-      <h2>Resources</h2>
-      <ul>
-        <li>
-          <a href="https://doi.org/10.1007/s10462-024-10740-3" rel="noopener"
-            >Read the article</a
-          >
-        </li>
-        <li><a href="./#cite">Cite the article</a></li>
-        <li>
-          <a href="csv/final_resources_v2.csv" download>Download the data (CSV)</a>
-        </li>
-        <li>
-          <a href="https://github.com/Ricardo-OB/tools4responsibleai" rel="noopener"
-            >Source code on GitHub</a
-          >
-        </li>
-        <li><a href="https://bioaiteam.github.io/" rel="noopener">BioAI Team</a></li>
-      </ul>
-    </div>
-    <p class="footer__legal">
-      Copyright © <span data-copyright-years>2023</span> Carlos Bolaños &amp; Ricardo Ortega. Data: Appendix A of
-      Ortega-Bolaños et al. (2024).
-    </p>
-  </div>
-</footer>
-
+    <!-- @include footer -->
   </body>
 </html>

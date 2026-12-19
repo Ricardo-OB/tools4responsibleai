@@ -1,0 +1,9 @@
+# Data source: never reformat
+csv/
+
+# Generated
+dist/
+coverage/
+playwright-report/
+test-results/
+package-lock.json

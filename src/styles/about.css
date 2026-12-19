@@ -1,0 +1,271 @@
+/* ------------------------------------------------------------------ */
+/* Members                                                             */
+/* ------------------------------------------------------------------ */
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--glass);
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease);
+}
+
+.member:hover {
+  border-color: var(--line-2);
+  background: var(--glass-2);
+}
+
+.member__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+  object-position: 50% 30%;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.member__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem 1.35rem 1.35rem;
+}
+
+.member__name {
+  margin-bottom: 0.45rem;
+  font-size: 1.15rem;
+}
+
+.member__role {
+  margin-bottom: 0.9rem;
+  color: var(--ink-2);
+  font-size: 0.925rem;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.member__org {
+  margin-bottom: 1.1rem;
+  color: var(--ink-2);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* E-mail and profiles always on their own lines, so the cards of a row keep
+   the separator and the icons at the same height. */
+.member__contact {
+  display: grid;
+  justify-items: start;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.member__email {
+  max-width: 100%;
+  color: var(--ink);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.member__email:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.member__social {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member__social a {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  color: var(--ink-2);
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.member__social a:hover {
+  border-color: var(--line-3);
+  background: var(--glass-2);
+  color: #fff;
+}
+
+.member__social svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (max-width: 959px) {
+  .team {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* One member per row: a profile with a square photo next to the name, and
+   the contact underneath. The photo keeps its proportions at any height. */
+@media (max-width: 679px) {
+  .team {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .member {
+    display: grid;
+    grid-template:
+      'photo name' auto
+      'photo role' auto
+      'photo org' 1fr
+      'contact contact' auto
+      / auto minmax(0, 1fr);
+    column-gap: 1.1rem;
+    padding: 1.1rem 1.15rem 1.15rem;
+  }
+
+  .member__body {
+    display: contents;
+  }
+
+  .member__photo {
+    grid-area: photo;
+    width: clamp(4.75rem, 2.75rem + 8vw, 6.5rem);
+    height: auto;
+    aspect-ratio: 1;
+    align-self: start;
+    border-radius: 12px;
+  }
+
+  .member__name {
+    grid-area: name;
+    margin-bottom: 0.3rem;
+    font-size: 1.05rem;
+  }
+
+  .member__role {
+    grid-area: role;
+    margin-bottom: 0.55rem;
+    font-size: 0.875rem;
+  }
+
+  .member__org {
+    grid-area: org;
+    margin-bottom: 0;
+  }
+
+  .member__contact {
+    display: flex;
+    grid-area: contact;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+  }
+
+  .member__email {
+    font-size: 0.8rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* The project and the article                                          */
+/* ------------------------------------------------------------------ */
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+}
+
+.project__text > p {
+  color: var(--ink-2);
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.75;
+}
+
+.suggest {
+  margin-top: 2.5rem;
+}
+
+.suggest h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+}
+
+.suggest p {
+  margin: 0;
+  color: var(--ink-2);
+  font-weight: 300;
+}
+
+.article-card {
+  padding: 1.6rem 1.6rem 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--glass);
+}
+
+.article-card__kicker {
+  margin: 0 0 0.9rem;
+  color: var(--ink-2);
+}
+
+.article-card h3 {
+  margin-bottom: 0.9rem;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.article-card__authors {
+  margin-bottom: 0.6rem;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  font-weight: 300;
+}
+
+.article-card__meta {
+  margin-bottom: 1.4rem;
+  font-size: 0.9rem;
+}
+
+.article-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+@media (max-width: 859px) {
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

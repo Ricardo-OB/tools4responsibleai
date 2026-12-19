@@ -1,0 +1,580 @@
+/* ------------------------------------------------------------------ */
+/* Toolbar                                                             */
+/* ------------------------------------------------------------------ */
+
+.toolbar {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--glass);
+}
+
+.toolbar__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.toolbar__extra {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+@media (max-width: 959px) {
+  .toolbar__main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .toolbar__search {
+    grid-column: 1 / -1;
+  }
+
+  .toolbar__extra {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .toolbar__main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.table-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin: 1.25rem 0 0.9rem;
+}
+
+.table-status__count {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.table-status__count strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.table-status__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+/* Sorting menu: only for the cards of small screens */
+.field--compact .field__control {
+  height: 44px;
+  min-width: 13rem;
+  padding-top: 1.1rem;
+  font-size: 0.875rem;
+}
+
+.field--compact .field__label {
+  top: 0.35rem;
+  font-size: 0.6rem;
+}
+
+/* Active filters */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: -0.25rem 0 1rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  padding: 0.25rem 0.5rem 0.25rem 0.75rem;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.07);
+  color: var(--ink);
+  font-size: 0.8rem;
+  transition:
+    background-color 0.15s var(--ease),
+    border-color 0.15s var(--ease);
+}
+
+.chip:hover {
+  border-color: var(--line-3);
+  background: var(--glass-2);
+}
+
+.chip__label {
+  color: var(--ink-2);
+}
+
+.chip svg {
+  width: 14px;
+  height: 14px;
+  margin-left: 0.15rem;
+  color: var(--ink-2);
+}
+
+.chips__clear {
+  min-height: 32px;
+  font-size: 0.85rem;
+}
+
+/* Key of the task abbreviations */
+.task-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1.1rem;
+  margin: 0 0 1rem;
+  color: var(--ink-2);
+  font-size: 0.8rem;
+}
+
+.task-key__title {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.task-key__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.task-key .task-pill,
+.tools-table .task-pill {
+  min-width: 2.2rem;
+  font-size: 0.66rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Table                                                               */
+/* ------------------------------------------------------------------ */
+
+/* Positioned, so visually hidden labels inside the cells stay clipped with
+   the table instead of widening the page. */
+.table-scroll {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.035);
+}
+
+/* All the columns of Appendix A: the table scrolls inside its frame. */
+.table-scroll.is-wide {
+  max-height: min(80vh, 58rem);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+}
+
+.tools-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.table-scroll.is-wide .tools-table {
+  width: max-content;
+  min-width: 100%;
+}
+
+.tools-table.is-compact .col-extra {
+  display: none;
+}
+
+/* The header follows the page as it scrolls (or the frame, with all the columns). */
+.tools-table th {
+  position: sticky;
+  top: var(--header);
+  z-index: 2;
+  padding: 0.85rem 0.85rem 0.75rem;
+  border-bottom: 1px solid var(--line-2);
+  background: #375a7a;
+  color: var(--ink-2);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.table-scroll.is-wide .tools-table th {
+  top: 0;
+}
+
+.tools-table th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.tools-table th button:hover {
+  color: #fff;
+}
+
+.tools-table th button::after {
+  content: '↕';
+  opacity: 0.5;
+}
+
+.tools-table th[aria-sort='ascending'] button::after {
+  content: '↑';
+  opacity: 1;
+}
+
+.tools-table th[aria-sort='descending'] button::after {
+  content: '↓';
+  opacity: 1;
+}
+
+.tools-table td {
+  padding: 0.8rem 0.85rem;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.tools-table tbody tr:first-child td {
+  border-top: 0;
+}
+
+.tools-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease);
+}
+
+.tools-table tbody tr:hover {
+  background: rgb(255 255 255 / 0.05);
+}
+
+.tools-table .col-id {
+  width: 3.5rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.tools-table .col-name {
+  min-width: 14rem;
+  max-width: 24rem;
+}
+
+.tool-name {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.tool-name:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.other-name {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--ink-2);
+  font-size: 0.8rem;
+}
+
+.tools-table .col-pairs {
+  min-width: 12rem;
+}
+
+.cell-list {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pair {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.pair .swatch {
+  width: 0.55rem;
+  height: 0.55rem;
+  box-shadow: none;
+}
+
+.pair__stage {
+  color: var(--ink);
+}
+
+.tools-table .col-task {
+  min-width: 6.5rem;
+}
+
+.task-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.tools-table .col-level {
+  white-space: nowrap;
+}
+
+.level {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tools-table .level-meter span {
+  width: 8px;
+  height: 5px;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.85) calc(var(--fill) * 100%), rgb(255 255 255 / 0.2) 0);
+}
+
+.tools-table .col-type {
+  min-width: 7rem;
+}
+
+.tools-table .col-language {
+  min-width: 6rem;
+}
+
+.tools-table .col-year {
+  font-variant-numeric: tabular-nums;
+}
+
+.tools-table .col-mid {
+  min-width: 11rem;
+}
+
+.tools-table .col-url {
+  min-width: 15rem;
+}
+
+.tools-table .col-wide {
+  min-width: 18rem;
+}
+
+.tools-table td.col-extra {
+  max-width: 24rem;
+  overflow-wrap: anywhere;
+}
+
+.tools-table a {
+  color: var(--accent);
+}
+
+.tools-table a:hover {
+  color: #fff;
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.table-empty {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 3rem 1rem;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius);
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.table-empty p {
+  margin: 0;
+}
+
+.noscript-note {
+  margin-top: 1rem;
+}
+
+/* Wide screens: the column headers sort; no sorting menu. */
+@media (min-width: 1100px) {
+  .sort-field {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Below 1100 px each tool is a card: no sideways scrolling             */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 1099px) {
+  .columns-switch {
+    display: none;
+  }
+
+  .table-scroll,
+  .table-scroll.is-wide {
+    max-height: none;
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+
+  .tools-table,
+  .table-scroll.is-wide .tools-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* The header stays for screen readers, hidden on screen. */
+  .tools-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tools-table tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 0.75rem;
+  }
+
+  .tools-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'id year'
+      'name name'
+      'pairs pairs'
+      'task level'
+      'type language';
+    gap: 0.55rem 1rem;
+    align-content: start;
+    padding: 1rem 1.1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--glass);
+  }
+
+  .tools-table tbody tr:hover {
+    border-color: var(--line-2);
+    background: var(--glass-2);
+  }
+
+  .tools-table td,
+  .tools-table tbody tr:first-child td {
+    display: block;
+    max-width: none;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .tools-table td.col-extra {
+    display: none;
+  }
+
+  .tools-table .col-id {
+    grid-area: id;
+    width: auto;
+    font-size: 0.8rem;
+  }
+
+  .tools-table .col-id::before {
+    content: '#';
+  }
+
+  .tools-table .col-year {
+    grid-area: year;
+    color: var(--ink-2);
+    font-size: 0.8rem;
+    text-align: right;
+  }
+
+  .tools-table .col-name {
+    grid-area: name;
+    max-width: none;
+  }
+
+  .tool-name {
+    font-size: 1rem;
+  }
+
+  .tools-table .col-pairs {
+    grid-area: pairs;
+  }
+
+  .tools-table .col-task {
+    grid-area: task;
+  }
+
+  .tools-table .col-level {
+    grid-area: level;
+  }
+
+  /* Small captions name the values that have no column header here. */
+  .tools-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--ink-2);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .tools-table .col-level,
+  .tools-table .col-language {
+    text-align: right;
+  }
+
+  .tools-table tbody tr {
+    row-gap: 0.75rem;
+  }
+
+  .tools-table .col-type {
+    grid-area: type;
+    color: var(--ink-2);
+    font-size: 0.8rem;
+  }
+
+  .tools-table .col-language {
+    grid-area: language;
+    color: var(--ink-2);
+    font-size: 0.8rem;
+  }
+
+  .tools-table .col-type .cell-list,
+  .tools-table .col-language .cell-list,
+  .tools-table .col-type li,
+  .tools-table .col-language li {
+    display: inline;
+  }
+
+  .tools-table .col-type li + li::before,
+  .tools-table .col-language li + li::before {
+    content: ', ';
+  }
+}

@@ -1,0 +1,54 @@
+<a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+<header class="navbar">
+  <div class="container navbar__inner">
+    <a class="navbar__brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="15" fill="#0D4A64" stroke="#fff" stroke-opacity=".85" stroke-width="1.4" />
+        <circle cx="16" cy="16" r="10.2" fill="#134C7E" />
+        <path
+          d="M1.8 16h28.4M24.15 4.37 7.85 27.63M24.15 27.63 7.85 4.37"
+          stroke="#fff"
+          stroke-opacity=".4"
+          stroke-width="1"
+        />
+        <circle cx="16" cy="16" r="4.6" fill="#EAF6FC" />
+        <circle cx="16" cy="7.7" r="2" fill="#FCBF49" />
+        <circle cx="23.36" cy="12.17" r="2" fill="#E29578" />
+        <circle cx="23.36" cy="19.83" r="2" fill="#53B93F" />
+        <circle cx="16" cy="24.3" r="2" fill="#DB7807" />
+        <circle cx="8.64" cy="19.83" r="2" fill="#83C5BE" />
+        <circle cx="8.64" cy="12.17" r="2" fill="#B4505C" />
+      </svg>
+      <span>Ethical Tools 4 AI</span>
+    </a>
+    <nav id="site-nav" class="navbar__nav" aria-label="Main" data-i18n-attr="aria-label:nav.main">
+      <ul>
+        <li><a href="./" data-nav="index" data-i18n="nav.home">Home</a></li>
+        <li><a href="all-tools.html" data-nav="all-tools" data-i18n="nav.table">Table</a></li>
+        <li><a href="about.html" data-nav="about" data-i18n="nav.about">About</a></li>
+      </ul>
+    </nav>
+    <div class="navbar__end">
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:nav.language">
+        <a href="{{href.en}}" hreflang="en" lang="en" title="English" data-lang-link="en"
+          >EN<span class="sr-only"> English</span></a
+        >
+        <a href="{{href.es}}" hreflang="es" lang="es" title="Español" data-lang-link="es"
+          >ES<span class="sr-only"> Español</span></a
+        >
+      </div>
+      <button
+        class="navbar__toggler"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Open menu"
+        data-i18n-attr="aria-label:nav.open"
+      >
+        <svg viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+          <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4 7h22M4 15h22M4 23h22" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

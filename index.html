@@ -3,52 +3,55 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ethical Tools 4 AI</title>
+    <title data-i18n="home.title">Ethical Tools 4 AI</title>
     <meta
       name="description"
       content="Interactive typology of 352 tools and resources for developing a responsible, ethical and trustworthy AI, organised by AI life cycle stage and ethical principle. Companion website of Ortega-Bolaños et al. (2024), Artificial Intelligence Review."
+      data-i18n-attr="content:home.description"
     />
     <meta name="theme-color" content="#2b5070" />
     <link
       rel="preload"
-      href="./assets/chakra-petch-latin-300-normal-GlM59gnw.woff2"
+      href="/node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-300-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="./assets/chakra-petch-latin-400-normal-SafcrIr2.woff2"
+      href="/node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-400-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="./assets/chakra-petch-latin-600-normal-DVQm9bgb.woff2"
+      href="/node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-600-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="canonical" href="https://ricardo-ob.github.io/tools4responsibleai/" />
-    <link rel="alternate" hreflang="en" href="https://ricardo-ob.github.io/tools4responsibleai/" />
-    <link rel="alternate" hreflang="es" href="https://ricardo-ob.github.io/tools4responsibleai/es/" />
-    <link rel="alternate" hreflang="x-default" href="https://ricardo-ob.github.io/tools4responsibleai/" />
+    <link rel="icon" href="{{root}}favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="{{root}}apple-touch-icon.png" />
+    <link rel="canonical" href="{{url}}" />
+    <link rel="alternate" hreflang="en" href="{{url.en}}" />
+    <link rel="alternate" hreflang="es" href="{{url.es}}" />
+    <link rel="alternate" hreflang="x-default" href="{{url.en}}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ethical Tools 4 AI" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="es_LA" />
+    <meta property="og:locale" content="{{ogLocale}}" />
+    <meta property="og:locale:alternate" content="{{ogLocaleAlternate}}" />
     <meta
       property="og:title"
       content="Tools to Develop a Responsible, Ethical and Trustworthy AI"
+      data-i18n-attr="content:home.ogTitle"
     />
     <meta
       property="og:description"
       content="Interactive typology of 352 tools for responsible AI by AI life cycle stage and ethical principle (Artificial Intelligence Review, 2024)."
+      data-i18n-attr="content:home.ogDescription"
     />
-    <meta property="og:url" content="https://ricardo-ob.github.io/tools4responsibleai/" />
+    <meta property="og:url" content="{{url}}" />
     <meta property="og:image" content="https://ricardo-ob.github.io/tools4responsibleai/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -78,76 +81,17 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="./assets/site-CJbIlNZA.js"></script>
-    <script type="module" crossorigin src="./assets/tools-data-DCbOKjXV.js"></script>
-    <script type="module" crossorigin src="./assets/card-DxCAGpLz.js"></script>
-    <script type="module" crossorigin src="./assets/home-doKC_lV8.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/site-DmCD6U2H.css">
-    <link rel="stylesheet" crossorigin href="./assets/card-E4_3gmDg.css">
-    <link rel="stylesheet" crossorigin href="./assets/home-Dn8u5c9g.css">
+    <script type="module" src="/src/pages/home.ts"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-<header class="navbar">
-  <div class="container navbar__inner">
-    <a class="navbar__brand" href="./">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <circle cx="16" cy="16" r="15" fill="#0D4A64" stroke="#fff" stroke-opacity=".85" stroke-width="1.4" />
-        <circle cx="16" cy="16" r="10.2" fill="#134C7E" />
-        <path
-          d="M1.8 16h28.4M24.15 4.37 7.85 27.63M24.15 27.63 7.85 4.37"
-          stroke="#fff"
-          stroke-opacity=".4"
-          stroke-width="1"
-        />
-        <circle cx="16" cy="16" r="4.6" fill="#EAF6FC" />
-        <circle cx="16" cy="7.7" r="2" fill="#FCBF49" />
-        <circle cx="23.36" cy="12.17" r="2" fill="#E29578" />
-        <circle cx="23.36" cy="19.83" r="2" fill="#53B93F" />
-        <circle cx="16" cy="24.3" r="2" fill="#DB7807" />
-        <circle cx="8.64" cy="19.83" r="2" fill="#83C5BE" />
-        <circle cx="8.64" cy="12.17" r="2" fill="#B4505C" />
-      </svg>
-      <span>Ethical Tools 4 AI</span>
-    </a>
-    <nav id="site-nav" class="navbar__nav" aria-label="Main">
-      <ul>
-        <li><a href="./" data-nav="index" aria-current="page">Home</a></li>
-        <li><a href="all-tools.html" data-nav="all-tools">Table</a></li>
-        <li><a href="about.html" data-nav="about">About</a></li>
-      </ul>
-    </nav>
-    <div class="navbar__end">
-      <div class="lang-switch" role="group" aria-label="Language">
-        <a href="./" hreflang="en" lang="en" title="English" data-lang-link="en" aria-current="true"
-          >EN<span class="sr-only"> English</span></a
-        >
-        <a href="es/" hreflang="es" lang="es" title="Español" data-lang-link="es"
-          >ES<span class="sr-only"> Español</span></a
-        >
-      </div>
-      <button
-        class="navbar__toggler"
-        type="button"
-        aria-expanded="false"
-        aria-controls="site-nav"
-        aria-label="Open menu"
-      >
-        <svg viewBox="0 0 30 30" aria-hidden="true" focusable="false">
-          <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4 7h22M4 15h22M4 23h22" />
-        </svg>
-      </button>
-    </div>
-  </div>
-</header>
-
+    <!-- @include header -->
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
         <div class="container hero__grid">
           <h1 id="hero-title" class="hero__title">
-            <span class="hero__line">Tools to Develop</span>
-            <span class="hero__line hero__line--strong">
+            <span class="hero__line" data-i18n="hero.line1">Tools to Develop</span>
+            <span class="hero__line hero__line--strong" data-i18n="hero.line2">
               <span class="words" data-words aria-hidden="true">
                 <span class="word">a Responsible</span>
                 <span class="word">an Ethical</span>
@@ -158,14 +102,14 @@
             </span>
           </h1>
           <div class="hero__text">
-            <p>
+            <p data-i18n="hero.p1">
               The use of systems based on Artificial Intelligence (AI) is becoming more and more common in our society.
               Machine Learning and Deep Learning algorithms are found from entertainment applications to support
               software in the health sector. However, the implementation of this emerging technology brings with it
               risks and social and ethical implications. Without an ethical or responsible development of the systems,
               this technology can undermine the autonomy, privacy or equity of people, even affecting human rights.
             </p>
-            <p>
+            <p data-i18n="hero.p2">
               Taking into account the approaches for responsible development and governance of AI (ethical principles,
               guidelines, technical tools, among others) and the limitations when putting them into practice by more
               technical personnel, we present a diagram with different typologies where the stages of the AI life cycle,
@@ -177,31 +121,31 @@
             </p>
           </div>
           <p class="hero__actions">
-            <a class="btn btn--primary" href="#typology">See Typology</a>
-            <a class="btn btn--ghost" href="#how-to-use">How to use it</a>
-            <a class="btn btn--quiet" href="#cite">Cite as</a>
+            <a class="btn btn--primary" href="#typology" data-i18n="hero.see">See Typology</a>
+            <a class="btn btn--ghost" href="#how-to-use" data-i18n="hero.howTo">How to use it</a>
+            <a class="btn btn--quiet" href="#cite" data-i18n="hero.cite">Cite as</a>
           </p>
 
-          <aside class="facts" aria-label="The review in numbers">
+          <aside class="facts" aria-label="The review in numbers" data-i18n-attr="aria-label:facts.label">
             <dl class="facts__grid">
               <div>
-                <dt>Tools and resources</dt>
+                <dt data-i18n="facts.tools">Tools and resources</dt>
                 <dd data-stat="tools">352</dd>
               </div>
               <div>
-                <dt>Life cycle stages</dt>
+                <dt data-i18n="facts.stages">Life cycle stages</dt>
                 <dd>6</dd>
               </div>
               <div>
-                <dt>Principles and governance</dt>
+                <dt data-i18n="facts.principles">Principles and governance</dt>
                 <dd>5<small>+ 1</small></dd>
               </div>
               <div>
-                <dt>Years covered</dt>
+                <dt data-i18n="facts.years">Years covered</dt>
                 <dd data-stat="years">2015–2022</dd>
               </div>
             </dl>
-            <p class="facts__source">
+            <p class="facts__source" data-i18n="facts.source">
               Systematic review published in
               <a href="https://doi.org/10.1007/s10462-024-10740-3" rel="noopener"
                 ><i>Artificial Intelligence Review</i></a
@@ -215,8 +159,8 @@
       <section class="section" id="how-to-use" aria-labelledby="how-to-title">
         <div class="container">
           <div class="section__head">
-            <h2 id="how-to-title">How to use it</h2>
-            <p>
+            <h2 id="how-to-title" data-i18n="howto.title">How to use it</h2>
+            <p data-i18n="howto.lead">
               The diagram crosses the stages of the AI life cycle with the high-level ethical principles. Find where
               your project is, choose the principle you want to ensure and open the tools that can help you. Here is an
               example, step by step.
@@ -224,8 +168,8 @@
           </div>
 
           <div class="case corner">
-            <p class="case__label label">Example</p>
-            <p class="case__text">
+            <p class="case__label label" data-i18n="howto.caseLabel">Example</p>
+            <p class="case__text" data-i18n="howto.case">
               Your team has trained a model that scores credit applications. Before deploying it, you want to make sure
               it does not treat any group of applicants unfairly.
             </p>
@@ -257,16 +201,16 @@
               <div class="step__body">
                 <h3>
                   <span class="step__number">1</span>
-                  <span>Locate your project’s stage</span>
+                  <span data-i18n="howto.s1.title">Locate your project’s stage</span>
                 </h3>
-                <p>
+                <p data-i18n="howto.s1.text">
                   Each section of the circle is a stage of the AI life cycle, clockwise from the top: business and
                   problem understanding, planning and design, data, model setup and training, performance evaluation,
                   and deployment and monitoring.
                 </p>
                 <p class="step__example">
-                  <span class="label">In the example</span>
-                  <span
+                  <span class="label" data-i18n="howto.inExample">In the example</span>
+                  <span data-i18n="howto.s1.example"
                     >The model is trained and being tested: you are in <b>Performance evaluation</b>, the lower-left
                     section.</span
                   >
@@ -295,15 +239,15 @@
               <div class="step__body">
                 <h3>
                   <span class="step__number">2</span>
-                  <span>Choose the principle to ensure</span>
+                  <span data-i18n="howto.s2.title">Choose the principle to ensure</span>
                 </h3>
-                <p>
+                <p data-i18n="howto.s2.text">
                   Each ring is a principle, from Explicability (outer ring) to Autonomy. Governance, at the centre,
                   gathers tools that apply across the whole life cycle. The labels at the top name the rings.
                 </p>
                 <p class="step__example">
-                  <span class="label">In the example</span>
-                  <span
+                  <span class="label" data-i18n="howto.inExample">In the example</span>
+                  <span data-i18n="howto.s2.example"
                     >Treating every applicant fairly is a matter of <b>Justice</b>, the second ring.</span
                   >
                 </p>
@@ -338,16 +282,16 @@
               <div class="step__body">
                 <h3>
                   <span class="step__number">3</span>
-                  <span>Open a tool</span>
+                  <span data-i18n="howto.s3.title">Open a tool</span>
                 </h3>
-                <p>
+                <p data-i18n="howto.s3.text">
                   Click the area where the section and the ring meet to list its tools, then click a dot or a name to
                   read the card. Pin up to four cards to compare them under the diagram, and zoom in to see the dots
                   better.
                 </p>
                 <p class="step__example">
-                  <span class="label">In the example</span>
-                  <span
+                  <span class="label" data-i18n="howto.inExample">In the example</span>
+                  <span data-i18n="howto.s3.example"
                     >Justice × Performance evaluation lists 58 tools, such as <b>Fairlearn (#116)</b>, an open-source
                     Python library to assess and improve the fairness of models.</span
                   >
@@ -357,11 +301,11 @@
           </ol>
 
           <div class="how-to__foot">
-            <p class="corner how-to__note">
+            <p class="corner how-to__note" data-i18n="howto.note">
               Using one or more tools does not by itself guarantee a responsible AI: reflect, at every stage, on which
               principles matter most in your context.
             </p>
-            <button class="btn btn--primary" type="button" data-example>Try this example</button>
+            <button class="btn btn--primary" type="button" data-example data-i18n="howto.try">Try this example</button>
           </div>
         </div>
       </section>
@@ -370,8 +314,8 @@
         <canvas class="stars" aria-hidden="true"></canvas>
         <div class="container">
           <div class="section__head">
-            <h2 id="typology-title">Typology</h2>
-            <p>
+            <h2 id="typology-title" data-i18n="typology.title">Typology</h2>
+            <p data-i18n="typology.lead">
               Choose a stage and a principle, or click an area of the diagram, then open a tool.
             </p>
           </div>
@@ -383,14 +327,14 @@
               <figure class="figure" data-figure>
                 <div class="figure__diagram diagram" data-diagram>
                   <noscript>
-                    <p class="noscript">
+                    <p class="noscript" data-i18n="typology.noscript">
                       The interactive diagram needs JavaScript. You can still
                       <a href="all-tools.html">browse the table of tools</a>.
                     </p>
                   </noscript>
                 </div>
               </figure>
-              <div class="zoom" role="group" aria-label="Zoom">
+              <div class="zoom" role="group" aria-label="Zoom" data-i18n-attr="aria-label:zoom.group">
                 <div class="zoom__buttons">
                   <button
                     class="zoom__button"
@@ -398,6 +342,7 @@
                     data-zoom-out
                     aria-label="Zoom out"
                     title="Zoom out"
+                    data-i18n-attr="aria-label:zoom.out title:zoom.out"
                     disabled
                   >
                     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
@@ -411,6 +356,7 @@
                     data-zoom-in
                     aria-label="Zoom in"
                     title="Zoom in"
+                    data-i18n-attr="aria-label:zoom.in title:zoom.in"
                   >
                     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                       <path d="M3.5 8h9M8 3.5v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
@@ -422,6 +368,7 @@
                     data-zoom-reset
                     aria-label="Reset the view"
                     title="Reset the view"
+                    data-i18n-attr="aria-label:zoom.reset title:zoom.reset"
                     disabled
                   >
                     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
@@ -446,27 +393,28 @@
                         stroke-linejoin="round"
                       />
                     </svg>
-                    <span data-fullscreen-label>Full screen</span>
+                    <span data-fullscreen-label data-i18n="zoom.fullscreen">Full screen</span>
                   </button>
                 </div>
-                <p class="zoom__hint">Ctrl + scroll or pinch to zoom · drag to move</p>
+                <p class="zoom__hint" data-i18n="zoom.hint">Ctrl + scroll or pinch to zoom · drag to move</p>
               </div>
             </div>
 
-            <aside class="panel" aria-label="Filters and tools">
+            <aside class="panel" aria-label="Filters and tools" data-i18n-attr="aria-label:panel.label">
               <form
                 class="panel__filters"
                 data-controls
                 role="search"
                 aria-label="Filter the typology"
+                data-i18n-attr="aria-label:panel.filters"
               >
                 <div class="field">
                   <select class="field__control" id="filter-stage" name="stage"></select>
-                  <label class="field__label" for="filter-stage">Life cycle stage</label>
+                  <label class="field__label" for="filter-stage" data-i18n="panel.stage">Life cycle stage</label>
                 </div>
                 <div class="field">
                   <select class="field__control" id="filter-principle" name="principle"></select>
-                  <label class="field__label" for="filter-principle">Principle</label>
+                  <label class="field__label" for="filter-principle" data-i18n="panel.principle">Principle</label>
                 </div>
                 <div class="field">
                   <input
@@ -476,19 +424,20 @@
                     name="q"
                     placeholder="Name or ID"
                     autocomplete="off"
+                    data-i18n-attr="placeholder:panel.searchPlaceholder"
                   />
-                  <label class="field__label" for="filter-search">Search</label>
+                  <label class="field__label" for="filter-search" data-i18n="panel.search">Search</label>
                 </div>
                 <div class="field">
                   <select class="field__control" id="filter-range" name="range"></select>
-                  <label class="field__label" for="filter-range">Tool IDs</label>
+                  <label class="field__label" for="filter-range" data-i18n="panel.range">Tool IDs</label>
                 </div>
               </form>
 
               <div class="panel__status">
                 <p data-summary aria-live="polite"></p>
-                <button class="btn btn--quiet" type="button" data-show-all>Show all</button>
-                <button class="btn btn--quiet" type="button" data-clear hidden>Clear</button>
+                <button class="btn btn--quiet" type="button" data-show-all data-i18n="panel.showAll">Show all</button>
+                <button class="btn btn--quiet" type="button" data-clear hidden data-i18n="panel.clear">Clear</button>
               </div>
 
               <div class="panel__body" data-panel-body>
@@ -499,7 +448,7 @@
                   <ul class="results" data-results></ul>
                 </div>
                 <div class="panel__detail" data-detail-view hidden>
-                  <button class="btn btn--quiet panel__back" type="button" data-back>
+                  <button class="btn btn--quiet panel__back" type="button" data-back data-i18n="panel.back">
                     ← Back to the list
                   </button>
                   <div data-detail></div>
@@ -521,14 +470,14 @@
                     stroke-linejoin="round"
                   />
                 </svg>
-                <span>Pinned cards</span>
-                <span class="pins__count" data-pins-count>(0 of 4)</span>
+                <span data-i18n="pins.title">Pinned cards</span>
+                <span class="pins__count" data-pins-count data-i18n="pins.countEmpty">(0 of 4)</span>
               </h3>
-              <button class="btn btn--quiet" type="button" data-pins-clear hidden>
+              <button class="btn btn--quiet" type="button" data-pins-clear hidden data-i18n="pins.clear">
                 Unpin all
               </button>
             </div>
-            <p class="pins__empty" data-pins-empty>
+            <p class="pins__empty" data-pins-empty data-i18n="pins.empty">
               Pin up to four tools to see their cards side by side here: open a tool and press <b>Pin</b> on its card.
             </p>
             <div class="pins__cards" data-pins-cards></div>
@@ -539,8 +488,8 @@
       <section class="section" id="legend" aria-labelledby="legend-title">
         <div class="container">
           <div class="section__head">
-            <h2 id="legend-title">Reading the typology</h2>
-            <p>
+            <h2 id="legend-title" data-i18n="legend.title">Reading the typology</h2>
+            <p data-i18n="legend.lead">
               Definitions from the article; the principles follow Floridi and Cowls’ unified framework for AI.
             </p>
           </div>
@@ -551,14 +500,14 @@
       <section class="section" id="cite" aria-labelledby="cite-title">
         <div class="container">
           <div class="section__head">
-            <h2 id="cite-title">Cite as</h2>
-            <p>
+            <h2 id="cite-title" data-i18n="cite.title">Cite as</h2>
+            <p data-i18n="cite.lead">
               If the diagram and the typologies were useful to you, you can support us by citing the article.
             </p>
           </div>
           <div class="cite-box" data-citation>
             <div class="cite-box__bar">
-              <div class="tabs" role="tablist" aria-label="Citation format">
+              <div class="tabs" role="tablist" aria-label="Citation format" data-i18n-attr="aria-label:cite.format">
                 <button type="button" role="tab" id="tab-apa" aria-controls="cite-apa" aria-selected="true">APA</button>
                 <button
                   type="button"
@@ -575,6 +524,7 @@
                 class="btn btn--ghost btn--sm cite-box__copy"
                 type="button"
                 data-copy-citation
+                data-i18n="cite.copy"
               >
                 Copy
               </button>
@@ -612,59 +562,15 @@
             </div>
           </div>
           <p class="cite__links">
-            <a href="https://doi.org/10.1007/s10462-024-10740-3" rel="noopener"
+            <a href="https://doi.org/10.1007/s10462-024-10740-3" rel="noopener" data-i18n="cite.read"
               >Read the article (open access)</a
             >
-            <a href="csv/final_resources_v2.csv" download>Download the data (CSV)</a>
+            <a href="{{root}}csv/final_resources_v2.csv" download data-i18n="cite.csv">Download the data (CSV)</a>
           </p>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-  <div class="container footer__inner">
-    <div class="footer__about">
-      <p class="footer__brand">Ethical Tools 4 AI</p>
-      <p>
-        Companion website of the systematic review “Applying the ethics of AI: a systematic review of tools for
-        developing and assessing AI-based systems”, <i>Artificial Intelligence Review</i> 57, 110 (2024).
-      </p>
-    </div>
-    <nav aria-label="Footer">
-      <h2>Explore</h2>
-      <ul>
-        <li><a href="./#typology">Typology</a></li>
-        <li><a href="./#how-to-use">How to use it</a></li>
-        <li><a href="all-tools.html">Table of tools</a></li>
-        <li><a href="about.html">About the team</a></li>
-      </ul>
-    </nav>
-    <div>
-      <h2>Resources</h2>
-      <ul>
-        <li>
-          <a href="https://doi.org/10.1007/s10462-024-10740-3" rel="noopener"
-            >Read the article</a
-          >
-        </li>
-        <li><a href="./#cite">Cite the article</a></li>
-        <li>
-          <a href="csv/final_resources_v2.csv" download>Download the data (CSV)</a>
-        </li>
-        <li>
-          <a href="https://github.com/Ricardo-OB/tools4responsibleai" rel="noopener"
-            >Source code on GitHub</a
-          >
-        </li>
-        <li><a href="https://bioaiteam.github.io/" rel="noopener">BioAI Team</a></li>
-      </ul>
-    </div>
-    <p class="footer__legal">
-      Copyright © <span data-copyright-years>2023</span> Carlos Bolaños &amp; Ricardo Ortega. Data: Appendix A of
-      Ortega-Bolaños et al. (2024).
-    </p>
-  </div>
-</footer>
-
+    <!-- @include footer -->
   </body>
 </html>

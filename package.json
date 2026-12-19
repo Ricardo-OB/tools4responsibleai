@@ -1,0 +1,46 @@
+{
+  "name": "tools4responsibleai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Interactive typology of 352 tools for developing and assessing responsible AI-based systems (companion website of Ortega-Bolaños et al., Artificial Intelligence Review, 2024).",
+  "homepage": "https://ricardo-ob.github.io/tools4responsibleai/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ricardo-OB/tools4responsibleai.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "deploy": "git switch gh-pages && git pull --ff-only && git merge --no-edit main && git push origin gh-pages && git switch main"
+  },
+  "dependencies": {
+    "@fontsource/chakra-petch": "^5.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "parse5": "^8.1.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
