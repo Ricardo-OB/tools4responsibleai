@@ -176,7 +176,8 @@ const es: Readonly<Record<string, string>> = {
   'about.lead':
     'El trabajo fue realizado por investigadores de la Universidad Autónoma de Manizales - UAM (Manizales, Colombia), la Universidad Adolfo Ibáñez - UAI (Santiago, Chile) y la Universidad Nacional de Colombia - UNAL Sede Manizales (Manizales, Colombia).',
   'about.members': 'Integrantes',
-  'about.role.biomedical': 'Ingeniero biomédico',
+  'about.role.joshua': 'Ingeniero biomédico&nbsp;· Científico de datos',
+  'about.role.ricardo': 'Ingeniero biomédico&nbsp;· Desarrollador backend',
   'about.role.csStudent': 'Estudiante de Ciencias de la Computación',
   'about.role.mariana': 'Ingeniera civil en computación&nbsp;· M.Sc. en Ciencia de Datos',
   'about.role.reinel':

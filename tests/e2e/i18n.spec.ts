@@ -36,7 +36,7 @@ test.describe('Spanish version', () => {
 
     await page.goto('./es/about.html');
     await expect(page.getByRole('heading', { level: 1, name: 'Equipo' })).toBeVisible();
-    await expect(page.locator('.member__role').first()).toHaveText('Ingeniero biomédico');
+    await expect(page.locator('.member__role').first()).toHaveText('Ingeniero biomédico · Científico de datos');
     await page.locator('[data-lang-link="en"]').click();
     await expect(page).toHaveURL(/\/about\.html$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Team' })).toBeVisible();
